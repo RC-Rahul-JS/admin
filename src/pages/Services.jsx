@@ -97,106 +97,10 @@ export default function Services() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Services</h1>
-        <button onClick={() => handleOpenModal()} className="btn-primary"><FiPlus /> Add Service</button>
+                <button onClick={() => handleOpenModal()} className="btn-primary flex items-center gap-2"><FiPlus /> Add New</button>
       </div>
-
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1,2,3].map(i => <div key={i} className="card h-56 animate-pulse bg-gray-200 rounded-xl" />)}
-        </div>
-      ) : services.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
-          <FiImage size={48} className="mx-auto mb-3" />
-          <p>No services yet.</p>
-          <button 
-            onClick={async () => {
-              const demoData = [
-                {
-                  title: 'Architecture', slug: 'architecture', icon: 'FaDraftingCompass', order: 1,
-                  shortDesc: 'Innovative architectural designs that blend aesthetics with functionality for timeless spaces.',
-                  description: 'Our architecture services deliver innovative, sustainable, and beautiful designs tailored to your vision. From concept to blueprint, we bring your dream space to life.',
-                  features: ['3D Visualization', 'Sustainable Design', 'Space Planning', 'Blueprint Drafting'],
-                  image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80'
-                },
-                {
-                  title: 'Construction', slug: 'construction', icon: 'FaHardHat', order: 2,
-                  shortDesc: 'Full-scale construction services using premium materials and expert craftsmanship.',
-                  description: 'We manage end-to-end construction projects with precision. Our team ensures quality, safety, and timely delivery using the latest techniques and materials.',
-                  features: ['Structural Engineering', 'Quality Materials', 'Safety Compliance', 'Project Management'],
-                  image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80'
-                },
-                {
-                  title: 'Renovation', slug: 'renovation', icon: 'FaWrench', order: 3,
-                  shortDesc: 'Transform your existing spaces with our expert renovation and remodeling services.',
-                  description: 'Revitalize your home or office with modern renovation solutions. We handle everything from partial upgrades to complete structural transformations.',
-                  features: ['Kitchen Remodel', 'Bathroom Renovation', 'Flooring', 'Structural Changes'],
-                  image: 'https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=800&q=80'
-                },
-                {
-                  title: 'Vastu Consultant', slug: 'vastu', icon: 'FaYinYang', order: 4,
-                  shortDesc: 'Align your space with ancient Vastu principles for harmony, prosperity, and positivity.',
-                  description: 'Our certified Vastu experts analyze your plot, home, or office to ensure ideal energy flow, directional alignment, and spatial harmony per Vastu Shastra.',
-                  features: ['Plot Analysis', 'Direction Guidance', 'Room Placement', 'Remedies & Corrections'],
-                  image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80'
-                },
-                {
-                  title: 'Interior Design', slug: 'interior', icon: 'FaCouch', order: 5,
-                  shortDesc: 'Stunning interiors that reflect your personality — from minimalist to luxurious.',
-                  description: "We create interiors that tell your story. Combining art, functionality, and premium materials, our designers craft spaces you'll love living in.",
-                  features: ['3D Interior Render', 'Furniture Design', 'Lighting Design', 'Color Consultation'],
-                  image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80'
-                },
-                {
-                  title: 'Structural Design', slug: 'structural', icon: 'FaCubes', order: 6,
-                  shortDesc: 'Safe, certified structural designs that form the backbone of your construction project.',
-                  description: 'Our structural engineers design robust frameworks for buildings of all sizes. We ensure compliance with Indian building codes and seismic safety standards.',
-                  features: ['Load Analysis', 'Foundation Design', 'Seismic Safety', 'BIS Compliance'],
-                  image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?w=800&q=80'
-                },
-                {
-                  title: 'Home Construction', slug: 'home-construction', icon: 'FaHome', order: 7,
-                  shortDesc: 'Build your dream home from scratch with our expert home construction services.',
-                  description: 'From site preparation to final finishing, we handle your home construction with meticulous care, premium materials, and skilled craftsmen.',
-                  features: ['Custom Floor Plans', 'Premium Materials', 'Smart Home Ready', 'Warranty Support'],
-                  image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80'
-                },
-                {
-                  title: 'Commercial Projects', slug: 'commercial', icon: 'FaBuilding', order: 8,
-                  shortDesc: 'Large-scale commercial construction for offices, malls, hospitals, and more.',
-                  description: 'We deliver commercial construction on budget and on schedule. From offices to retail spaces, our team handles projects of any scale with excellence.',
-                  features: ['High-Rise Buildings', 'Office Complexes', 'Retail Spaces', 'Industrial Units'],
-                  image: 'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80'
-                },
-                {
-                  title: 'Bungalow Design', slug: 'bungalow', icon: 'FaHouseUser', order: 9,
-                  shortDesc: 'Exclusive bungalow designs that combine luxury living with architectural excellence.',
-                  description: 'Our bungalow design service creates exclusive, personalized homes. From classic colonial to ultra-modern, we design bungalows that define luxury.',
-                  features: ['Custom Elevation', 'Landscape Design', 'Swimming Pool', 'Smart Home Systems'],
-                  image: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80'
-                },
-                {
-                  title: 'Turnkey Projects', slug: 'turnkey', icon: 'FaKey', order: 10,
-                  shortDesc: 'Complete turnkey solutions — design to delivery, all under one roof.',
-                  description: 'With our turnkey project service, you get a fully completed, move-in-ready space. We manage every aspect from design and construction to interior finishing.',
-                  features: ['Single-Point Responsibility', 'Transparent Pricing', 'On-Time Delivery', 'Post-Handover Support'],
-                  image: 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?w=800&q=80'
-                }
-              ];
-              setSaving(true);
-              try {
-                for (const item of demoData) {
-                  await addDocument('services', item);
-                }
-                toast.success('All Services demo data imported!');
-                fetchServices();
-              } catch { toast.error('Failed to import'); }
-              finally { setSaving(false); }
-            }}
-            className="mt-4 text-gold hover:underline font-medium"
-          >
-            Import Demo Services
-          </button>
-        </div>
+        <div className="p-8 text-center text-gray-500">Loading...</div>
       ) : (
         <div className="space-y-2">
           {services.map(service => (

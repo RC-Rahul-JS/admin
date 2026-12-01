@@ -83,40 +83,10 @@ export default function Careers() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Career Listings</h1>
-        <button onClick={() => handleOpenModal()} className="btn-primary"><FiPlus /> Add Job</button>
+                <button onClick={() => handleOpenModal()} className="btn-primary flex items-center gap-2"><FiPlus /> Add New</button>
       </div>
-
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="card h-20 animate-pulse bg-gray-200 rounded-xl" />)}</div>
-      ) : jobs.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
-          <FiBriefcase size={48} className="mx-auto mb-3" />
-          <p>No job listings yet.</p>
-          <button
-            onClick={async () => {
-              const demoData = [
-                { title: 'Senior Architect', dept: 'Architecture', location: 'Pune', type: 'Full-time', experience: '5+ Years', desc: 'Lead architectural projects from concept to completion. Proficiency in AutoCAD, Revit, and SketchUp required.', active: true },
-                { title: 'Civil Site Engineer', dept: 'Construction', location: 'Pune / Nashik', type: 'Full-time', experience: '3+ Years', desc: 'Oversee on-site construction activities, quality control, and coordination with contractors and vendors.', active: true },
-                { title: 'Interior Designer', dept: 'Interior', location: 'Pune', type: 'Full-time', experience: '2+ Years', desc: 'Create stunning interior concepts and manage execution for residential and commercial projects.', active: true },
-                { title: '3D Visualization Artist', dept: 'Design', location: 'Remote', type: 'Full-time', experience: '2+ Years', desc: 'Produce high-quality 3D renders and walkthroughs using 3ds Max, V-Ray, and Lumion.', active: true },
-                { title: 'Project Manager', dept: 'Management', location: 'Pune', type: 'Full-time', experience: '6+ Years', desc: 'End-to-end project management for large-scale construction projects. PMP certification preferred.', active: true },
-                { title: 'Vastu Consultant (Junior)', dept: 'Vastu', location: 'Pune', type: 'Part-time', experience: '1+ Years', desc: 'Assist senior Vastu consultant in residential and commercial projects. Knowledge of Vastu Shastra required.', active: true },
-              ];
-              setSaving(true);
-              try {
-                for (const item of demoData) {
-                  await addDocument('careers', item);
-                }
-                toast.success('All Career demo data imported!');
-                fetchJobs();
-              } catch { toast.error('Failed to import'); }
-              finally { setSaving(false); }
-            }}
-            className="mt-4 text-gold hover:underline font-medium"
-          >
-            Import Demo Jobs
-          </button>
-        </div>
+        <div className="p-8 text-center text-gray-500">Loading...</div>
       ) : (
         <div className="space-y-3">
           {jobs.map(job => (

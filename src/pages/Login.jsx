@@ -24,9 +24,10 @@ export default function Login() {
     <div className="min-h-screen bg-dark flex flex-col justify-center py-12 sm:px-6 lg:px-8 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80')] bg-cover bg-center relative">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm z-0"></div>
       
-      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md">
-        <h2 className="mt-6 text-center text-4xl font-bold text-white tracking-tight">
-          Jabeli<span className="text-gold">CMS</span>
+      <div className="relative z-10 sm:mx-auto sm:w-full sm:max-w-md text-center">
+        <img src="/favicon.png" alt="Logo" className="w-16 h-16 mx-auto mb-3 rounded-2xl shadow-xl object-contain bg-white/10 p-2 border border-white/20" />
+        <h2 className="text-center text-4xl font-bold text-white tracking-tight">
+          JabaliCircle<span className="text-gold">CMS</span>
         </h2>
         <p className="mt-2 text-center text-sm text-gray-300">
           Sign in to manage your website
@@ -50,7 +51,7 @@ export default function Login() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="bg-white/10 border border-gray-500 text-white block w-full pl-10 pr-3 py-2 rounded-md focus:ring-gold focus:border-gold placeholder-gray-400"
-                  placeholder="admin@jabeli.com"
+                  placeholder="admin@jabalicircle.com"
                 />
               </div>
             </div>

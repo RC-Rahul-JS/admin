@@ -32,7 +32,10 @@ export default function Sidebar({ onClose }) {
     <div className="h-full flex flex-col text-white">
       {/* Logo Area */}
       <div className="h-16 flex items-center justify-between px-6 bg-dark">
-        <span className="text-xl font-bold text-gold">Jabeli CMS</span>
+        <div className="flex items-center gap-2.5">
+          <img src="/favicon.png" alt="Logo" className="w-8 h-8 rounded-lg object-contain bg-white/5 p-0.5" />
+          <span className="text-lg font-bold text-gold">JabaliCircle CMS</span>
+        </div>
         <button onClick={onClose} className="lg:hidden text-gray-400 hover:text-white">
           <FiX size={24} />
         </button>

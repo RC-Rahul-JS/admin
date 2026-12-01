@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import { FiSave, FiGlobe, FiPhone, FiMapPin, FiMail, FiInstagram, FiFacebook, FiYoutube, FiTrash2, FiX } from 'react-icons/fi';
 
 const defaultSettings = {
-  siteName: 'BuildCraft Construction', tagline: '', logo: null,
+  siteName: 'JabaliCircle Construction', tagline: '', logo: null,
   logoTextWhite: 'Build', logoTextGold: 'Craft', logoIcon: 'B', logoSubText: 'Construction',
   email: '', emailProjects: '', emailCareers: '',
   phone: '', whatsapp: '', address: '',
@@ -137,7 +137,7 @@ export default function Settings() {
               </div>
             )}
           </div>
-          <div className="mt-4"><label className="label">Footer Text</label><input type="text" className="input-field" value={settings.footerText} onChange={set('footerText')} placeholder="© 2025 Jabeli Construction. All rights reserved." /></div>
+          <div className="mt-4"><label className="label">Footer Text</label><input type="text" className="input-field" value={settings.footerText} onChange={set('footerText')} placeholder="© 2025 JabaliCircle Construction. All rights reserved." /></div>
           <div className="mt-4 flex items-center gap-2">
             <input type="checkbox" id="allowPublicTestimonials" checked={settings.allowPublicTestimonials} onChange={e => setSettings(s => ({...s, allowPublicTestimonials: e.target.checked}))} className="w-4 h-4" />
             <label htmlFor="allowPublicTestimonials" className="text-sm font-medium text-gray-700">Allow users to submit testimonials from website</label>
@@ -148,9 +148,9 @@ export default function Settings() {
         <div className="card">
           <h2 className="text-lg font-bold mb-4 flex items-center gap-2"><FiPhone className="text-gold" /> Contact Information</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className="label flex items-center gap-1"><FiMail size={12}/> Main Email</label><input type="email" className="input-field" value={settings.email} onChange={set('email')} placeholder="info@buildcraft.in" /></div>
-            <div><label className="label flex items-center gap-1"><FiMail size={12}/> Projects Email</label><input type="email" className="input-field" value={settings.emailProjects} onChange={set('emailProjects')} placeholder="projects@buildcraft.in" /></div>
-            <div><label className="label flex items-center gap-1"><FiMail size={12}/> Careers Email</label><input type="email" className="input-field" value={settings.emailCareers} onChange={set('emailCareers')} placeholder="careers@buildcraft.in" /></div>
+            <div><label className="label flex items-center gap-1"><FiMail size={12}/> Main Email</label><input type="email" className="input-field" value={settings.email} onChange={set('email')} placeholder="info@jabalicircle.in" /></div>
+            <div><label className="label flex items-center gap-1"><FiMail size={12}/> Projects Email</label><input type="email" className="input-field" value={settings.emailProjects} onChange={set('emailProjects')} placeholder="projects@jabalicircle.in" /></div>
+            <div><label className="label flex items-center gap-1"><FiMail size={12}/> Careers Email</label><input type="email" className="input-field" value={settings.emailCareers} onChange={set('emailCareers')} placeholder="careers@jabalicircle.in" /></div>
             <div><label className="label flex items-center gap-1"><FiPhone size={12}/> Phone</label><input type="tel" className="input-field" value={settings.phone} onChange={set('phone')} placeholder="+91 98765 43210" /></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
@@ -208,7 +208,7 @@ export default function Settings() {
           <div className="space-y-4">
             <div><label className="label">Meta Title</label><input type="text" className="input-field" value={settings.metaTitle} onChange={set('metaTitle')} /></div>
             <div><label className="label">Meta Description</label><textarea className="input-field h-20" value={settings.metaDescription} onChange={set('metaDescription')} /></div>
-            <div><label className="label">Meta Keywords</label><input type="text" className="input-field" value={settings.metaKeywords} onChange={set('metaKeywords')} placeholder="construction, building, architecture, Jabeli" /></div>
+            <div><label className="label">Meta Keywords</label><input type="text" className="input-field" value={settings.metaKeywords} onChange={set('metaKeywords')} placeholder="construction, building, architecture, JabaliCircle" /></div>
           </div>
         </div>
 

@@ -92,46 +92,10 @@ export default function Testimonials() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Testimonials</h1>
-        <button onClick={() => handleOpenModal()} className="btn-primary"><FiPlus /> Add Testimonial</button>
+                <button onClick={() => handleOpenModal()} className="btn-primary flex items-center gap-2"><FiPlus /> Add New</button>
       </div>
-
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="card h-24 animate-pulse bg-gray-200 rounded-xl" />)}</div>
-      ) : testimonials.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
-          <FiStar size={48} className="mx-auto mb-3" />
-          <p>No testimonials yet.</p>
-          <button 
-            onClick={async () => {
-              const demoData = [
-                { clientName: 'Rajesh Sharma', designation: 'Business Owner', company: 'The Royal Villas, Pune', rating: 5, image: 'https://randomuser.me/api/portraits/men/32.jpg', review: 'BuildCraft exceeded every expectation. They built our dream villa with flawless craftsmanship. The team was transparent, professional, and delivered on time. I highly recommend them for luxury residential projects.', approved: true, type: 'admin' },
-                { clientName: 'Priya Desai', designation: 'Software Engineer', company: 'Luxe Interior Suite, Pune', rating: 5, image: 'https://randomuser.me/api/portraits/women/44.jpg', review: 'The interior design team completely transformed my apartment! Their attention to detail and understanding of my style was impeccable. Every corner reflects elegance and sophistication. Worth every rupee!', approved: true, type: 'admin' },
-                { clientName: 'Dr. Vikram Patil', designation: 'Cardiologist', company: 'Sunrise Bungalow, Nashik', rating: 5, image: 'https://randomuser.me/api/portraits/men/55.jpg', review: "Our bungalow came out exactly as we envisioned — actually even better! The Vastu consultation was thorough and the construction quality is top-notch. We've received so many compliments from neighbors and guests.", approved: true, type: 'admin' },
-                { clientName: 'Sunita Kulkarni', designation: 'Homemaker', company: 'Heritage Home Renovation, Aurangabad', rating: 5, image: 'https://randomuser.me/api/portraits/women/68.jpg', review: 'Our home renovation was handled with so much care and respect for our heritage. They managed to modernize the entire home while keeping the original soul intact. The project manager was always reachable and responsive.', approved: true, type: 'admin' },
-                { clientName: 'Amit Joshi', designation: 'Entrepreneur', company: 'Serene Garden Home, Lonavala', rating: 5, image: 'https://randomuser.me/api/portraits/men/76.jpg', review: "The panoramic villa they built for us in Lonavala is a true masterpiece. From the infinity pool to the smart home automation system — every single detail is perfect. BuildCraft's team is truly world-class!", approved: true, type: 'admin' },
-                { clientName: 'Deepak Mehra', designation: 'Corporate Director', company: 'TechHub Commercial Tower, Mumbai', rating: 5, image: 'https://randomuser.me/api/portraits/men/90.jpg', review: 'We hired BuildCraft for our office tower project and they delivered a stunning 8-storey commercial building under budget and 2 weeks ahead of schedule. Professional, reliable, and simply outstanding.', approved: true, type: 'admin' },
-                { clientName: 'Ananya Reddy', designation: 'Fashion Designer', company: 'Boutique Studio Interior, Hyderabad', rating: 5, image: 'https://randomuser.me/api/portraits/women/22.jpg', review: 'I wanted a creative studio that matches my design sensibility and they nailed it completely. The use of natural light, custom shelving, and minimalist palette is exactly what I had dreamed of. Absolutely love my new workspace!', approved: true, type: 'admin' },
-                { clientName: 'Sanjay Gupta', designation: 'Real Estate Developer', company: 'Grand Meridian Towers, Nagpur', rating: 5, image: 'https://randomuser.me/api/portraits/men/38.jpg', review: 'As a developer, I have high standards. BuildCraft met every single one. The structural quality, timeline adherence, and communication were exemplary. We will definitely be partnering for all future projects.', approved: true, type: 'admin' },
-                { clientName: 'Meera Iyer', designation: 'School Principal', company: '4BHK Family Home, Pune', rating: 4, image: 'https://randomuser.me/api/portraits/women/50.jpg', review: 'Our family home is exactly what we always wanted — spacious, warm, and Vastu-compliant. The team listened to every requirement patiently. Minor delays aside, the final result is breathtaking and we could not be happier.', approved: true, type: 'admin' },
-                { clientName: 'Harish Nair', designation: 'IT Manager', company: 'Smart Home Renovation, Kochi', rating: 5, image: 'https://randomuser.me/api/portraits/men/44.jpg', review: 'They integrated a complete smart home system into our renovation seamlessly. Voice-controlled lights, automated curtains, CCTV — everything works perfectly. The team was very knowledgeable about the latest technology.', approved: true, type: 'admin' },
-                { clientName: 'Rekha Patel', designation: 'Restaurant Owner', company: 'Metro Dining Interior, Vadodara', rating: 5, image: 'https://randomuser.me/api/portraits/women/80.jpg', review: 'The interior design they created for my restaurant is getting compliments every single day from customers. The warm lighting, brick accent walls, and custom furniture pieces are just perfect. Our footfall has increased 40% since reopening!', approved: true, type: 'admin' },
-                { clientName: 'Col. Arvind Thakur (Retd.)', designation: 'Defence Officer', company: 'Vastu Bungalow, Pune', rating: 5, image: 'https://randomuser.me/api/portraits/men/67.jpg', review: 'Discipline, precision, and quality — BuildCraft matches all three values that I hold dear. The construction was clean, organized, and completed exactly on schedule. The Vastu-compliant design has truly brought peace and positivity to our home.', approved: true, type: 'admin' }
-              ];
-              setSaving(true);
-              try {
-                for (const item of demoData) {
-                  await addDocument('testimonials', item);
-                }
-                toast.success('Demo data imported!');
-                fetchTestimonials();
-              } catch { toast.error('Failed to import'); }
-              finally { setSaving(false); }
-            }}
-            className="mt-4 text-gold hover:underline font-medium"
-          >
-            Import Demo Data
-          </button>
-        </div>
+        <div className="p-8 text-center text-gray-500">Loading...</div>
       ) : (
         <div className="space-y-2">
           {testimonials.map(item => (

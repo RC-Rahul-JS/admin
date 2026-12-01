@@ -93,42 +93,10 @@ export default function Team() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Team Members</h1>
-        <button onClick={() => handleOpenModal()} className="btn-primary"><FiPlus /> Add Member</button>
+                <button onClick={() => handleOpenModal()} className="btn-primary flex items-center gap-2"><FiPlus /> Add New</button>
       </div>
-
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1,2,3,4].map(i => <div key={i} className="card h-56 animate-pulse bg-gray-200 rounded-xl" />)}
-        </div>
-      ) : members.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
-          <FiUser size={48} className="mx-auto mb-3" />
-          <p>No team members yet.</p>
-          <button 
-            onClick={async () => {
-              const demoData = [
-                { name: 'Arjun Mehta', designation: 'Principal Architect', experience: '18 Years', bio: 'IIT Bombay graduate with 18 years of experience in luxury residential and commercial architecture.', order: 1, image: 'https://randomuser.me/api/portraits/men/41.jpg', social: { linkedin: '#', instagram: '#', twitter: '#' } },
-                { name: 'Kavita Nair', designation: 'Senior Interior Designer', experience: '12 Years', bio: 'Award-winning interior designer known for creating harmonious spaces with a perfect blend of aesthetics and functionality.', order: 2, image: 'https://randomuser.me/api/portraits/women/33.jpg', social: { linkedin: '#', instagram: '#', twitter: '#' } },
-                { name: 'Rohit Singh', designation: 'Chief Civil Engineer', experience: '15 Years', bio: 'Structural engineering expert with expertise in high-rise buildings, seismic design, and sustainable construction.', order: 3, image: 'https://randomuser.me/api/portraits/men/52.jpg', social: { linkedin: '#', instagram: '#', twitter: '#' } },
-                { name: 'Pooja Verma', designation: 'Vastu Consultant', experience: '10 Years', bio: 'Certified Vastu Shastra practitioner helping hundreds of families achieve harmony and prosperity in their spaces.', order: 4, image: 'https://randomuser.me/api/portraits/women/56.jpg', social: { linkedin: '#', instagram: '#', twitter: '#' } },
-                { name: 'Suresh Rathod', designation: 'Project Manager', experience: '14 Years', bio: 'PMP-certified project manager ensuring every project is delivered on time, on budget, and to the highest quality standards.', order: 5, image: 'https://randomuser.me/api/portraits/men/63.jpg', social: { linkedin: '#', instagram: '#', twitter: '#' } },
-                { name: 'Neha Kulkarni', designation: 'Site Supervisor', experience: '8 Years', bio: 'Experienced site supervisor dedicated to maintaining construction quality, safety standards, and team coordination.', order: 6, image: 'https://randomuser.me/api/portraits/women/72.jpg', social: { linkedin: '#', instagram: '#', twitter: '#' } }
-              ];
-              setSaving(true);
-              try {
-                for (const item of demoData) {
-                  await addDocument('team', item);
-                }
-                toast.success('All Team demo data imported!');
-                fetchMembers();
-              } catch { toast.error('Failed to import'); }
-              finally { setSaving(false); }
-            }}
-            className="mt-4 text-gold hover:underline font-medium"
-          >
-            Import Demo Team
-          </button>
-        </div>
+        <div className="p-8 text-center text-gray-500">Loading...</div>
       ) : (
         <div className="space-y-2">
           {members.map(member => (

@@ -121,41 +121,10 @@ export default function Sliders() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Hero Sliders</h1>
-        <button onClick={() => handleOpenModal()} className="btn-primary">
-          <FiPlus /> Add Slide
-        </button>
+                <button onClick={() => handleOpenModal()} className="btn-primary flex items-center gap-2"><FiPlus /> Add New</button>
       </div>
-
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1,2,3].map(i => <div key={i} className="card h-64 animate-pulse bg-gray-200 rounded-xl" />)}
-        </div>
-      ) : sliders.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
-          <FiImage size={48} className="mx-auto mb-3" />
-          <p>No sliders yet.</p>
-          <button 
-            onClick={async () => {
-              const demoData = [
-                { tag: 'Luxury Residences', title: 'Building Your', titleAlt: 'Dream Home', subtitle: 'From foundation to finishing, we craft homes that define elegance and comfort for the discerning client.', order: 1, btn1: { label: 'Explore Projects', to: '/portfolio' }, btn2: { label: 'Contact Us', to: '/contact' }, image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=90' },
-                { tag: 'Commercial Excellence', title: 'Modern Construction', titleAlt: 'For Modern Living', subtitle: 'Residential • Commercial • Renovation — All Under One Roof', order: 2, btn1: { label: 'Our Services', to: '/services' }, btn2: { label: 'Get Quote', to: '/quote' }, image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=90' },
-                { tag: 'Interior Design', title: 'Luxury Bungalow &', titleAlt: 'Interior Designs', subtitle: 'Creative Spaces With Smart Planning & Vastu Expertise', order: 3, btn1: { label: 'View Portfolio', to: '/portfolio' }, btn2: { label: 'Free Consultation', to: '/contact' }, image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1920&q=90' }
-              ];
-              setSaving(true);
-              try {
-                for (const item of demoData) {
-                  await addDocument('sliders', item);
-                }
-                toast.success('Slider demo data imported!');
-                fetchSliders();
-              } catch { toast.error('Failed to import'); }
-              finally { setSaving(false); }
-            }}
-            className="mt-4 text-gold hover:underline font-medium"
-          >
-            Import Demo Sliders
-          </button>
-        </div>
+        <div className="p-8 text-center text-gray-500">Loading...</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sliders.map((slide) => (
@@ -192,8 +161,8 @@ export default function Sliders() {
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Tag</label>
-                  <input type="text" className="input-field" required value={formData.tag} onChange={set('tag')} placeholder="e.g. Luxury Residences" />
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Tag (Max 30 chars)</label>
+                  <input type="text" maxLength={30} className="input-field" required value={formData.tag} onChange={set('tag')} placeholder="e.g. Luxury Residences" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">Order</label>
@@ -202,32 +171,34 @@ export default function Sliders() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
-                  <input type="text" className="input-field" required value={formData.title} onChange={set('title')} />
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title (Max 25 chars)</label>
+                  <input type="text" maxLength={25} className="input-field" required value={formData.title} onChange={set('title')} />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Title Alt (Gold colored)</label>
-                  <input type="text" className="input-field" required value={formData.titleAlt} onChange={set('titleAlt')} />
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Title Alt (Max 25 chars)</label>
+                  <input type="text" maxLength={25} className="input-field" required value={formData.titleAlt} onChange={set('titleAlt')} />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Subtitle</label>
-                <textarea className="input-field h-24" required value={formData.subtitle} onChange={set('subtitle')} />
+                <label className="block text-sm font-medium text-gray-700 mb-1">Subtitle (Max 150 chars)</label>
+                <textarea maxLength={150} className="input-field h-24" required value={formData.subtitle} onChange={set('subtitle')} />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="border p-4 rounded-md space-y-2">
                   <h4 className="text-sm font-bold">Button 1 (Primary)</h4>
-                  <input type="text" placeholder="Label" className="input-field" value={formData.btn1Label} onChange={set('btn1Label')} />
+                  <input type="text" maxLength={20} placeholder="Label (Max 20 chars)" className="input-field" value={formData.btn1Label} onChange={set('btn1Label')} />
                   <input type="text" placeholder="/portfolio" className="input-field" value={formData.btn1To} onChange={set('btn1To')} />
                 </div>
                 <div className="border p-4 rounded-md space-y-2">
                   <h4 className="text-sm font-bold">Button 2 (Outline)</h4>
-                  <input type="text" placeholder="Label" className="input-field" value={formData.btn2Label} onChange={set('btn2Label')} />
+                  <input type="text" maxLength={20} placeholder="Label (Max 20 chars)" className="input-field" value={formData.btn2Label} onChange={set('btn2Label')} />
                   <input type="text" placeholder="/contact" className="input-field" value={formData.btn2To} onChange={set('btn2To')} />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Background Image</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Background Image <span className="text-red-500 font-normal ml-1">(Note: Upload Landscape Image Only)</span>
+                </label>
                 <input type="file" accept="image/*" onChange={handleImageChange} className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-gold file:text-white hover:file:opacity-90" />
                 {imagePreview && (
                   <div className="mt-3 h-40 rounded-lg overflow-hidden">

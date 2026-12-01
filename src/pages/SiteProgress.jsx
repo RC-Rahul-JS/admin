@@ -92,36 +92,10 @@ export default function SiteProgress() {
     <div>
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Site Progress</h1>
-        <button onClick={() => handleOpenModal()} className="btn-primary"><FiPlus /> Add Update</button>
+                <button onClick={() => handleOpenModal()} className="btn-primary flex items-center gap-2"><FiPlus /> Add New</button>
       </div>
-
       {loading ? (
-        <div className="space-y-4">{[1,2,3].map(i => <div key={i} className="card h-32 animate-pulse bg-gray-200 rounded-xl" />)}</div>
-      ) : updates.length === 0 ? (
-        <div className="card text-center py-16 text-gray-400">
-          <FiImage size={48} className="mx-auto mb-3" />
-          <p>No progress updates yet.</p>
-          <button 
-            onClick={async () => {
-              const demoData = [
-                { title: 'Excavation & Foundation', phase: 'Phase 1', location: 'The Royal Villas, Pune', date: 'March 2025', completion: 25, description: 'Excavation work completed. Foundation laying in progress with high-grade concrete.', materials: ['Steel', 'Concrete'], images: ['https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80'] },
-                { title: 'Structural Framework', phase: 'Phase 2', location: 'TechHub Tower, Mumbai', date: 'April 2025', completion: 60, description: 'Steel framework for first 4 floors completed. Electrical conduits being installed.', materials: ['Structural Steel', 'Electrical Pipes'], images: ['https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&q=80'] }
-              ];
-              setSaving(true);
-              try {
-                for (const item of demoData) {
-                  await addDocument('siteProgress', item);
-                }
-                toast.success('Progress demo data imported!');
-                fetchUpdates();
-              } catch { toast.error('Failed to import'); }
-              finally { setSaving(false); }
-            }}
-            className="mt-4 text-gold hover:underline font-medium"
-          >
-            Import Demo Progress
-          </button>
-        </div>
+        <div className="p-8 text-center text-gray-500">Loading...</div>
       ) : (
         <div className="space-y-4">
           {updates.map(item => (
